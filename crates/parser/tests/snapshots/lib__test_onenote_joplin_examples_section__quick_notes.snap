@@ -397,6 +397,7 @@ Section {
                     ),
                     author: None,
                     height: None,
+                    background: None,
                     contents: [
                         Ink(
                             Ink {
@@ -3682,6 +3683,7 @@ Section {
                     updated_at: None,
                     author: None,
                     height: None,
+                    background: None,
                     contents: [
                         Ink(
                             Ink {
@@ -23734,6 +23736,7 @@ Section {
                     updated_at: None,
                     author: None,
                     height: None,
+                    background: None,
                     contents: [
                         Outline(
                             Outline {
@@ -26325,6 +26328,7 @@ Section {
                     updated_at: None,
                     author: None,
                     height: None,
+                    background: None,
                     contents: [
                         Outline(
                             Outline {
@@ -32129,6 +32133,7 @@ Section {
                     updated_at: None,
                     author: None,
                     height: None,
+                    background: None,
                     contents: [
                         Outline(
                             Outline {
@@ -35272,6 +35277,7 @@ Section {
                     updated_at: None,
                     author: None,
                     height: None,
+                    background: None,
                     contents: [
                         Outline(
                             Outline {

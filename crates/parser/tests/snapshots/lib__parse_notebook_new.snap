@@ -457,6 +457,7 @@ Notebook {
                                 height: Some(
                                     21.75,
                                 ),
+                                background: None,
                                 contents: [
                                     Outline(
                                         Outline {
@@ -8404,6 +8405,7 @@ Notebook {
                                 height: Some(
                                     21.75,
                                 ),
+                                background: None,
                                 contents: [],
                                 ink_recognition: None,
                             },
@@ -8817,6 +8819,7 @@ Notebook {
                                 updated_at: None,
                                 author: None,
                                 height: None,
+                                background: None,
                                 contents: [],
                                 ink_recognition: None,
                             },
@@ -9259,6 +9262,7 @@ Notebook {
                                 height: Some(
                                     21.75,
                                 ),
+                                background: None,
                                 contents: [],
                                 ink_recognition: None,
                             },
@@ -9722,6 +9726,7 @@ Notebook {
                                 height: Some(
                                     21.75,
                                 ),
+                                background: None,
                                 contents: [],
                                 ink_recognition: None,
                             },
