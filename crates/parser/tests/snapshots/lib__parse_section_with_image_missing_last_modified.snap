@@ -835,26 +835,6 @@ Section {
                                             raster_operation: Some(
                                                 0,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -1049,26 +1029,6 @@ Section {
                                             raster_operation: Some(
                                                 0,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -1208,26 +1168,6 @@ Section {
                                             raster_operation: Some(
                                                 0,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -1702,26 +1642,6 @@ Section {
                                             raster_operation: Some(
                                                 0,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -2066,26 +1986,6 @@ Section {
                                             raster_operation: Some(
                                                 0,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -2775,26 +2675,6 @@ Section {
                                             raster_operation: Some(
                                                 0,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -3349,26 +3229,6 @@ Section {
                                             raster_operation: Some(
                                                 0,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -3653,26 +3513,6 @@ Section {
                                             raster_operation: Some(
                                                 0,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -3802,26 +3642,6 @@ Section {
                                             raster_operation: Some(
                                                 0,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -3901,26 +3721,6 @@ Section {
                                             raster_operation: Some(
                                                 0,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -4195,26 +3995,6 @@ Section {
                                             raster_operation: Some(
                                                 0,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -4304,26 +4084,6 @@ Section {
                                             raster_operation: Some(
                                                 0,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -4498,26 +4258,6 @@ Section {
                                             raster_operation: Some(
                                                 0,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -4637,26 +4377,6 @@ Section {
                                             raster_operation: Some(
                                                 0,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -5051,26 +4771,6 @@ Section {
                                             raster_operation: Some(
                                                 0,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -5840,26 +5540,6 @@ Section {
                                             raster_operation: Some(
                                                 0,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -7448,26 +7128,6 @@ Section {
                                             raster_operation: Some(
                                                 9,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -8081,26 +7741,6 @@ Section {
                                             raster_operation: Some(
                                                 9,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -8709,26 +8349,6 @@ Section {
                                             raster_operation: Some(
                                                 9,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -9157,26 +8777,6 @@ Section {
                                             raster_operation: Some(
                                                 9,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -9395,26 +8995,6 @@ Section {
                                             raster_operation: Some(
                                                 9,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -9668,26 +9248,6 @@ Section {
                                             raster_operation: Some(
                                                 9,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -10436,26 +9996,6 @@ Section {
                                             raster_operation: Some(
                                                 9,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -10899,26 +10439,6 @@ Section {
                                             raster_operation: Some(
                                                 9,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -11202,26 +10722,6 @@ Section {
                                             raster_operation: Some(
                                                 0,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -11526,26 +11026,6 @@ Section {
                                             raster_operation: Some(
                                                 0,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -12035,26 +11515,6 @@ Section {
                                             raster_operation: Some(
                                                 0,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -12749,26 +12209,6 @@ Section {
                                             raster_operation: Some(
                                                 0,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -12943,26 +12383,6 @@ Section {
                                             raster_operation: Some(
                                                 0,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -13057,26 +12477,6 @@ Section {
                                             raster_operation: Some(
                                                 0,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -13201,26 +12601,6 @@ Section {
                                             raster_operation: Some(
                                                 0,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -13410,26 +12790,6 @@ Section {
                                             raster_operation: Some(
                                                 0,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -13654,26 +13014,6 @@ Section {
                                             raster_operation: Some(
                                                 0,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -13888,26 +13228,6 @@ Section {
                                             raster_operation: Some(
                                                 0,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),
@@ -14127,26 +13447,6 @@ Section {
                                             raster_operation: Some(
                                                 0,
                                             ),
-                                            dimensions: [
-                                                InkDimension {
-                                                    id: Guid {598A6A8F-52C0-4BA0-93AF-AF357411A561},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                                InkDimension {
-                                                    id: Guid {B53F9F75-04E0-4498-A7EE-C30DBB5A9011},
-                                                    limit_lower: -2147483648,
-                                                    limit_upper: 2147483647,
-                                                    units: 2,
-                                                    resolution: 1000.0,
-                                                },
-                                            ],
-                                            dimension_values: [
-                                                None,
-                                                None,
-                                            ],
                                         },
                                     ],
                                 ),

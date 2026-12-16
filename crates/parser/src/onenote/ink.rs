@@ -109,9 +109,6 @@ pub struct InkStroke {
     pub(crate) fit_to_curve: bool,
     pub(crate) antialiased: bool,
     pub(crate) raster_operation: Option<u8>,
-    pub(crate) dimensions: Vec<InkDimension>,
-    /// One entry per dimension; `None` for X and Y, which `path` holds.
-    pub(crate) dimension_values: Vec<Option<Vec<i64>>>,
 }
 
 impl InkStroke {
@@ -124,7 +121,7 @@ impl InkStroke {
     /// get absolute coordinates instead.
     ///
     /// Only X and Y are delta-encoded here: [`InkPoint::pressure`] is always
-    /// absolute, like [`InkStroke::dimension_values`].
+    /// absolute.
     ///
     /// Values are in ink units (see [`InkPoint`]).
     pub fn path(&self) -> &[InkPoint] {
@@ -223,24 +220,6 @@ impl InkStroke {
     pub fn raster_operation(&self) -> Option<u8> {
         self.raster_operation
     }
-
-    /// The dimensions (channels) stored for every point of the stroke's path,
-    /// such as X, Y and pressure, in storage order.
-    pub fn dimensions(&self) -> &[InkDimension] {
-        &self.dimensions
-    }
-
-    /// The absolute values of the dimension at `index` in
-    /// [`InkStroke::dimensions`], one per point of the path.
-    ///
-    /// Only dimensions other than X and Y have values here: for X and Y this
-    /// returns `None`, use [`InkStroke::path`] or [`InkStroke::absolute_path`]
-    /// instead. The values are not scaled by the ink container's scaling
-    /// factors. Returns `None` if there is no dimension at `index`, or if the
-    /// dimension's values overflow and were dropped.
-    pub fn dimension_values(&self, index: usize) -> Option<&[i64]> {
-        self.dimension_values.get(index)?.as_deref()
-    }
 }
 
 /// A point in an ink path.
@@ -274,8 +253,9 @@ impl InkPoint {
     ///
     /// Only the ISF normal pressure dimension
     /// (`7307502d-f9f4-4e18-b3f2-2ce1b1a3610c`) is used. Returns `None` if the
-    /// stroke has no such dimension or its limits are empty. The value is
-    /// given even if [`InkStroke::ignore_pressure`] is set.
+    /// stroke has no such dimension, its limits are empty, or its accumulated
+    /// values overflow. The value is given even if [`InkStroke::ignore_pressure`]
+    /// is set.
     pub fn pressure(&self) -> Option<f32> {
         self.pressure
     }
@@ -513,8 +493,7 @@ fn build_ink_stroke(
     recognized_word: Option<InkRecognizedWord>,
     ctx: &mut ParserContext,
 ) -> Result<InkStroke> {
-    let dimension_values = parse_dimension_values(&data, &props.dimensions, ctx)?;
-    let path = parse_ink_path(&data, &props, &dimension_values, scale_x, scale_y)?;
+    let path = parse_ink_path(&data, &props, scale_x, scale_y, ctx)?;
 
     Ok(InkStroke {
         path,
@@ -528,8 +507,6 @@ fn build_ink_stroke(
         fit_to_curve: props.fit_to_curve,
         antialiased: props.antialiased,
         raster_operation: props.raster_operation,
-        dimensions: props.dimensions,
-        dimension_values,
     })
 }
 
@@ -550,56 +527,65 @@ fn dimension_column<'a>(
         })
 }
 
-/// Accumulates every dimension's delta-encoded values to absolute values.
-/// X and Y are checked but not kept, the path holds them.
+/// Checks that accumulating a delta-encoded dimension does not overflow `i64`.
+fn check_dimension_overflow(deltas: &[i64]) -> Result<()> {
+    let mut value: i64 = 0;
+    for delta in deltas {
+        value = value.checked_add(*delta).ok_or_else(|| {
+            ErrorKind::MalformedOneNoteData("ink stroke dimension value overflows".into())
+        })?;
+    }
+    Ok(())
+}
+
+/// Accumulates and normalizes the stroke's normal pressure dimension, if present.
 ///
-/// An overflow in X or Y fails the stroke. An overflow in any other dimension
-/// only drops that dimension's values (with a warning), so the stroke is kept.
-fn parse_dimension_values(
+/// An overflow drops the pressure with a warning so the stroke is kept.
+fn parse_pressure(
     data: &[i64],
     dimensions: &[InkDimension],
     ctx: &mut ParserContext,
-) -> Result<Vec<Option<Vec<i64>>>> {
-    dimensions
+) -> Result<Option<Vec<f32>>> {
+    let Some((index, dimension)) = dimensions
         .iter()
         .enumerate()
-        .map(|(index, dimension)| {
-            let is_xy = dimension.id == X_DIMENSION || dimension.id == Y_DIMENSION;
+        .find(|(_, d)| d.id == NORMAL_PRESSURE_DIMENSION)
+    else {
+        return Ok(None);
+    };
 
-            let mut value: i64 = 0;
-            let values = dimension_column(data, dimensions, index)?
-                .iter()
-                .map(|delta| {
-                    value = value.checked_add(*delta)?;
-                    Some(value)
-                })
-                .collect::<Option<Vec<_>>>();
+    let column = dimension_column(data, dimensions, index)?;
+    let Some(range) = i64::from(dimension.limit_upper)
+        .checked_sub(i64::from(dimension.limit_lower))
+        .filter(|&r| r > 0)
+    else {
+        return Ok(None);
+    };
 
-            match (values, is_xy) {
-                (Some(_), true) => Ok(None),
-                (Some(values), false) => Ok(Some(values)),
-                (None, true) => Err(ErrorKind::MalformedOneNoteData(
-                    "ink stroke dimension value overflows".into(),
-                )
-                .into()),
-                (None, false) => {
-                    warn!(
-                        ctx,
-                        "ink stroke dimension {} overflows, dropping its values", dimension.id
-                    );
-                    Ok(None)
-                }
-            }
-        })
-        .collect()
+    let mut value: i64 = 0;
+    let mut values = Vec::with_capacity(column.len());
+    for delta in column {
+        let Some(next) = value.checked_add(*delta) else {
+            warn!(
+                ctx,
+                "ink stroke pressure dimension overflows, dropping pressure"
+            );
+            return Ok(None);
+        };
+        value = next;
+        let offset = value.saturating_sub(i64::from(dimension.limit_lower));
+        values.push((offset as f32 / range as f32).clamp(0.0, 1.0));
+    }
+
+    Ok(Some(values))
 }
 
 fn parse_ink_path(
     data: &[i64],
     props: &stroke_properties_node::Data,
-    dimension_values: &[Option<Vec<i64>>],
     scale_x: Option<f32>,
     scale_y: Option<f32>,
+    ctx: &mut ParserContext,
 ) -> Result<Vec<InkPoint>> {
     // Find dimension indexes
     let idx_x = props
@@ -617,15 +603,12 @@ fn parse_ink_path(
             ErrorKind::MalformedOneNoteData("ink stroke properties has no y dimension".into())
         })?;
 
-    let pressure = props
-        .dimensions
-        .iter()
-        .zip(dimension_values)
-        .find(|(d, _)| d.id == NORMAL_PRESSURE_DIMENSION)
-        .and_then(|(d, values)| Some((d, values.as_ref()?)));
-
     let x = dimension_column(data, &props.dimensions, idx_x)?;
     let y = dimension_column(data, &props.dimensions, idx_y)?;
+    check_dimension_overflow(x)?;
+    check_dimension_overflow(y)?;
+
+    let pressure = parse_pressure(data, &props.dimensions, ctx)?;
 
     let scale_x = scale_x.unwrap_or(1.0);
     let scale_y = scale_y.unwrap_or(1.0);
@@ -637,24 +620,13 @@ fn parse_ink_path(
         .map(|(i, (x, y))| InkPoint {
             x: scale_x * *x as f32,
             y: scale_y * *y as f32,
-            pressure: pressure.and_then(|(dim, values)| {
-                normalize_pressure(*values.get(i)?, dim.limit_lower, dim.limit_upper)
-            }),
+            pressure: pressure
+                .as_deref()
+                .and_then(|values| values.get(i).copied()),
         })
         .collect();
 
     Ok(path)
-}
-
-/// Maps an absolute pressure value from `lower..=upper` to `0.0..=1.0`.
-fn normalize_pressure(value: i64, lower: i32, upper: i32) -> Option<f32> {
-    let range = i64::from(upper).checked_sub(i64::from(lower))?;
-    if range <= 0 {
-        return None;
-    }
-    let offset = value.saturating_sub(i64::from(lower));
-
-    Some((offset as f32 / range as f32).clamp(0.0, 1.0))
 }
 
 #[cfg(test)]
@@ -668,8 +640,6 @@ mod tests {
             id,
             limit_lower,
             limit_upper,
-            units: 0,
-            resolution: 0.0,
         }
     }
 
@@ -773,14 +743,9 @@ mod tests {
     }
 
     #[test]
-    fn parses_three_dimensions() {
+    fn parses_pressure_dimension() {
         let stroke = pressure_stroke(100, 1100, [600, 100, -200]).expect("parses");
 
-        assert_eq!(stroke.dimensions().len(), 3);
-        assert_eq!(stroke.dimension_values(0), None);
-        assert_eq!(stroke.dimension_values(1), None);
-        assert_eq!(stroke.dimension_values(2), Some(&[600, 700, 500][..]));
-        assert_eq!(stroke.dimension_values(3), None);
         assert_eq!(pressures(stroke.path()), [Some(0.5), Some(0.6), Some(0.4)]);
         assert_eq!(
             pressures(&stroke.absolute_path()),
@@ -816,23 +781,19 @@ mod tests {
     }
 
     #[test]
-    fn unknown_extra_dimension_is_exposed() {
+    fn unknown_extra_dimension_is_ignored() {
         let altitude = guid!("82dec5c7-f6ba-4906-894f-66d68dfc456c");
         let mut props = pressure_properties(0, 1000);
         props.dimensions.push(dimension(altitude, 0, 1000));
         let data = vec![0, 1, 1, 0, 1, 1, 500, 0, 0, 10, 20, -5];
         let stroke = build(data, props).expect("parses");
 
-        assert_eq!(stroke.dimensions().len(), 4);
-        assert_eq!(stroke.dimensions()[3].id(), altitude.0);
-        assert_eq!(stroke.dimension_values(3), Some(&[10, 30, 25][..]));
         assert_eq!(pressures(stroke.path()), [Some(0.5), Some(0.5), Some(0.5)]);
 
         // Without the pressure GUID, a dimension with a 0-based range is not pressure.
         let mut props = stroke_properties();
         props.dimensions.push(dimension(altitude, 0, 1000));
         let stroke = build(vec![0, 1, 1, 0, 1, 1, 10, 20, -5], props).expect("parses");
-        assert_eq!(stroke.dimension_values(2), Some(&[10, 30, 25][..]));
         assert_eq!(pressures(stroke.path()), [None, None, None]);
     }
 
@@ -843,7 +804,6 @@ mod tests {
 
         assert_eq!(pressures(equal.path()), [None, None, None]);
         assert_eq!(pressures(inverted.path()), [None, None, None]);
-        assert_eq!(inverted.dimension_values(2), Some(&[600, 700, 500][..]));
     }
 
     #[test]
@@ -859,8 +819,6 @@ mod tests {
         )
         .expect("stroke is kept");
 
-        assert_eq!(stroke.dimensions().len(), 3);
-        assert_eq!(stroke.dimension_values(2), None);
         assert_eq!(pressures(stroke.path()), [None, None, None]);
         assert_eq!(stroke.path().len(), 3);
 
@@ -910,25 +868,5 @@ mod tests {
                 },
             ]
         );
-        assert_eq!(stroke.dimension_values(2), Some(&[600, 700, 500][..]));
-    }
-
-    #[test]
-    fn dimension_record_units_and_resolution() {
-        let id = uuid::uuid!("598a6a8f-52c0-4ba0-93af-af357411a561");
-        let mut record = id.to_bytes_le().to_vec();
-        record.extend((-5_i32).to_le_bytes());
-        record.extend(1_000_000_i32.to_le_bytes());
-        record.extend(2_u32.to_le_bytes());
-        record.extend(1000.0_f32.to_le_bytes());
-        assert_eq!(record.len(), 32);
-
-        let dimension = InkDimension::parse_entry(&record).expect("parses");
-
-        assert_eq!(dimension.id(), id);
-        assert_eq!(dimension.limit_lower(), -5);
-        assert_eq!(dimension.limit_upper(), 1_000_000);
-        assert_eq!(dimension.units(), 2);
-        assert_eq!(dimension.resolution(), 1000.0);
     }
 }
