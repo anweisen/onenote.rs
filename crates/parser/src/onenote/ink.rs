@@ -82,7 +82,7 @@ impl Ink {
     ///
     /// The parser already applies a leaf container's factor to its strokes'
     /// points and to its bounding box. A group container's factor is not
-    /// applied to the nested ink objects, which carry their own factors.
+    /// applied to its nested ink objects.
     pub fn scaling_x(&self) -> Option<f32> {
         self.scaling_x
     }
@@ -236,7 +236,8 @@ impl InkStroke {
     /// Only dimensions other than X and Y have values here: for X and Y this
     /// returns `None`, use [`InkStroke::path`] or [`InkStroke::absolute_path`]
     /// instead. The values are not scaled by the ink container's scaling
-    /// factors. Returns `None` if there is no dimension at `index`.
+    /// factors. Returns `None` if there is no dimension at `index`, or if the
+    /// dimension's values overflow and were dropped.
     pub fn dimension_values(&self, index: usize) -> Option<&[i64]> {
         self.dimension_values.get(index)?.as_deref()
     }
@@ -501,7 +502,7 @@ fn parse_ink_stroke(
 
     let recognized_word = ctx.recognized_words.get(&ink_stroke_id).cloned();
 
-    build_ink_stroke(data.path, props, scale_x, scale_y, recognized_word)
+    build_ink_stroke(data.path, props, scale_x, scale_y, recognized_word, ctx)
 }
 
 fn build_ink_stroke(
@@ -510,8 +511,9 @@ fn build_ink_stroke(
     scale_x: Option<f32>,
     scale_y: Option<f32>,
     recognized_word: Option<InkRecognizedWord>,
+    ctx: &mut ParserContext,
 ) -> Result<InkStroke> {
-    let dimension_values = parse_dimension_values(&data, &props.dimensions)?;
+    let dimension_values = parse_dimension_values(&data, &props.dimensions, ctx)?;
     let path = parse_ink_path(&data, &props, &dimension_values, scale_x, scale_y)?;
 
     Ok(InkStroke {
@@ -550,29 +552,44 @@ fn dimension_column<'a>(
 
 /// Accumulates every dimension's delta-encoded values to absolute values.
 /// X and Y are checked but not kept, the path holds them.
+///
+/// An overflow in X or Y fails the stroke. An overflow in any other dimension
+/// only drops that dimension's values (with a warning), so the stroke is kept.
 fn parse_dimension_values(
     data: &[i64],
     dimensions: &[InkDimension],
+    ctx: &mut ParserContext,
 ) -> Result<Vec<Option<Vec<i64>>>> {
     dimensions
         .iter()
         .enumerate()
         .map(|(index, dimension)| {
+            let is_xy = dimension.id == X_DIMENSION || dimension.id == Y_DIMENSION;
+
             let mut value: i64 = 0;
             let values = dimension_column(data, dimensions, index)?
                 .iter()
                 .map(|delta| {
-                    value = value.checked_add(*delta).ok_or_else(|| {
-                        ErrorKind::MalformedOneNoteData(
-                            "ink stroke dimension value overflows".into(),
-                        )
-                    })?;
-                    Ok(value)
+                    value = value.checked_add(*delta)?;
+                    Some(value)
                 })
-                .collect::<Result<Vec<_>>>()?;
+                .collect::<Option<Vec<_>>>();
 
-            let is_xy = dimension.id == X_DIMENSION || dimension.id == Y_DIMENSION;
-            Ok((!is_xy).then_some(values))
+            match (values, is_xy) {
+                (Some(_), true) => Ok(None),
+                (Some(values), false) => Ok(Some(values)),
+                (None, true) => Err(ErrorKind::MalformedOneNoteData(
+                    "ink stroke dimension value overflows".into(),
+                )
+                .into()),
+                (None, false) => {
+                    warn!(
+                        ctx,
+                        "ink stroke dimension {} overflows, dropping its values", dimension.id
+                    );
+                    Ok(None)
+                }
+            }
         })
         .collect()
 }
@@ -644,6 +661,7 @@ fn normalize_pressure(value: i64, lower: i32, upper: i32) -> Option<f32> {
 mod tests {
     use super::*;
     use crate::one::property_set::stroke_properties_node::Data;
+    use crate::onenote::test_support::parser_context;
 
     fn dimension(id: Guid, limit_lower: i32, limit_upper: i32) -> InkDimension {
         InkDimension {
@@ -673,7 +691,7 @@ mod tests {
     }
 
     fn build(data: Vec<i64>, props: Data) -> Result<InkStroke> {
-        build_ink_stroke(data, props, None, None, None)
+        build_ink_stroke(data, props, None, None, None, &mut parser_context())
     }
 
     /// Parses a stroke from dimension-first storage: all X values, then all Y
@@ -829,12 +847,26 @@ mod tests {
     }
 
     #[test]
-    fn pressure_overflow_is_an_error() {
-        let error = pressure_stroke(0, 1000, [i64::MAX, 1, 0])
-            .expect_err("overflow is rejected")
-            .to_string();
+    fn pressure_overflow_drops_only_the_pressure() {
+        let mut ctx = parser_context();
+        let stroke = build_ink_stroke(
+            pressure_data([i64::MAX, 1, 0]),
+            pressure_properties(0, 1000),
+            None,
+            None,
+            None,
+            &mut ctx,
+        )
+        .expect("stroke is kept");
 
-        assert!(error.contains("Malformed OneNote data"), "{error}");
+        assert_eq!(stroke.dimensions().len(), 3);
+        assert_eq!(stroke.dimension_values(2), None);
+        assert_eq!(pressures(stroke.path()), [None, None, None]);
+        assert_eq!(stroke.path().len(), 3);
+
+        let warnings = ctx.report.warnings();
+        assert_eq!(warnings.len(), 1);
+        assert!(warnings[0].message().contains("overflows"), "{warnings:?}");
     }
 
     #[test]
@@ -854,6 +886,7 @@ mod tests {
             Some(2.0),
             Some(0.5),
             None,
+            &mut parser_context(),
         )
         .expect("parses");
 
