@@ -278,7 +278,11 @@ mod failed_page_state_tests {
     fn page_data(space: &dyn ObjectSpace) -> page_node::Data {
         let manifest_object = space.get_object(space.content_root().unwrap()).unwrap();
         let manifest = page_manifest_node::parse(manifest_object).unwrap();
-        page_node::parse(space.get_object(manifest.page).unwrap()).unwrap()
+        page_node::parse(
+            space.get_object(manifest.page).unwrap(),
+            &mut parser_context(),
+        )
+        .unwrap()
     }
 
     fn page_series_ids(store: &(impl OneStore + ?Sized), ctx: &mut ParserContext) -> Vec<ExGuid> {

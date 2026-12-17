@@ -8,6 +8,7 @@ use crate::one::property::page_size::PageSize;
 use crate::one::property::time::Time;
 use crate::one::property::{PropertyType, simple};
 use crate::one::property_set::{PropertySetId, assert_property_set};
+use crate::onenote::ParserContext;
 use crate::onestore::Object;
 
 /// A page.
@@ -50,24 +51,69 @@ pub(crate) struct RuleLinesData {
 
 impl RuleLinesData {
     fn parse(
-        kind: PropertyType,
-        spacing: PropertyType,
-        color: PropertyType,
+        direction: &str,
+        [kind, spacing, color]: [PropertyType; 3],
         object: &Object,
-    ) -> Result<Option<RuleLinesData>> {
-        let Some(kind) = simple::parse_u32(kind, object)? else {
-            return Ok(None);
+        ctx: &mut ParserContext,
+    ) -> Option<RuleLinesData> {
+        let kind = lenient(
+            simple::parse_u32(kind, object),
+            "rule line kind",
+            object,
+            ctx,
+        );
+        let spacing = lenient(
+            simple::parse_f32(spacing, object),
+            "rule line spacing",
+            object,
+            ctx,
+        );
+        let color = lenient(
+            Color::parse_argb(color, object),
+            "rule line color",
+            object,
+            ctx,
+        );
+
+        let Some(kind) = kind else {
+            if spacing.is_some() || color.is_some() {
+                warn!(
+                    ctx,
+                    "page node {:?} has a {direction} rule line spacing or color but no kind, ignoring them",
+                    object.id()
+                );
+            }
+            return None;
         };
 
-        Ok(Some(RuleLinesData {
+        Some(RuleLinesData {
             kind,
-            spacing: simple::parse_f32(spacing, object)?,
-            color: Color::parse_argb(color, object)?,
-        }))
+            spacing,
+            color,
+        })
     }
 }
 
-pub(crate) fn parse(object: &Object) -> Result<Data> {
+/// The page background properties are undocumented and only cosmetic, so a
+/// value that does not parse is reported and treated as missing instead of
+/// failing the page.
+fn lenient<T>(
+    value: Result<Option<T>>,
+    what: &str,
+    object: &Object,
+    ctx: &mut ParserContext,
+) -> Option<T> {
+    value.unwrap_or_else(|err| {
+        warn!(
+            ctx,
+            "ignoring the invalid {what} of page node {:?}: {err}",
+            object.id()
+        );
+        None
+    })
+}
+
+pub(crate) fn parse(object: &Object, ctx: &mut ParserContext) -> Result<Data> {
     assert_property_set(object, PropertySetId::PageNode)?;
 
     let last_modified = Time::parse(PropertyType::LastModifiedTime, object)?;
@@ -93,19 +139,32 @@ pub(crate) fn parse(object: &Object) -> Result<Data> {
     let page_margin_bottom = simple::parse_f32(PropertyType::PageMarginBottom, object)?;
     let page_size = PageSize::parse(PropertyType::PageSize, object)?.unwrap_or_default();
     let rtl = simple::parse_bool(PropertyType::EditRootRtl, object)?.unwrap_or_default();
-    let background_color = ColorRef::parse(PropertyType::PageBackgroundColor, object)?;
+    let background_color = lenient(
+        ColorRef::parse(PropertyType::PageBackgroundColor, object),
+        "page color",
+        object,
+        ctx,
+    );
     let rule_lines_horizontal = RuleLinesData::parse(
-        PropertyType::RuleLinesHorizontalKind,
-        PropertyType::RuleLinesHorizontalSpacing,
-        PropertyType::RuleLinesHorizontalColor,
+        "horizontal",
+        [
+            PropertyType::RuleLinesHorizontalKind,
+            PropertyType::RuleLinesHorizontalSpacing,
+            PropertyType::RuleLinesHorizontalColor,
+        ],
         object,
-    )?;
+        ctx,
+    );
     let rule_lines_vertical = RuleLinesData::parse(
-        PropertyType::RuleLinesVerticalKind,
-        PropertyType::RuleLinesVerticalSpacing,
-        PropertyType::RuleLinesVerticalColor,
+        "vertical",
+        [
+            PropertyType::RuleLinesVerticalKind,
+            PropertyType::RuleLinesVerticalSpacing,
+            PropertyType::RuleLinesVerticalColor,
+        ],
         object,
-    )?;
+        ctx,
+    );
 
     let data = Data {
         last_modified,

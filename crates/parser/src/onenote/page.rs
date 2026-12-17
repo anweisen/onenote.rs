@@ -117,14 +117,16 @@ impl Page {
 /// reports for the same pages.
 #[derive(Clone, Debug)]
 pub struct PageBackground {
-    color: Option<ColorRef>,
+    color: Option<Color>,
     horizontal: Option<RuleLines>,
     vertical: Option<RuleLines>,
 }
 
 impl PageBackground {
-    /// The page color, if it is not the default ("automatic").
-    pub fn color(&self) -> Option<ColorRef> {
+    /// The page color, or `None` for the default ("automatic").
+    ///
+    /// The color is always opaque.
+    pub fn color(&self) -> Option<Color> {
         self.color
     }
 
@@ -151,7 +153,7 @@ pub struct RuleLines {
 impl RuleLines {
     fn from_data(data: RuleLinesData) -> RuleLines {
         RuleLines {
-            kind: data.kind.into(),
+            kind: rule_line_kind(data.kind),
             spacing: data.spacing,
             color: data.color,
         }
@@ -164,8 +166,10 @@ impl RuleLines {
 
     /// The distance between two lines in half-inch increments.
     ///
-    /// For [`RuleLineKind::Margin`] the stored value has no visible effect in
-    /// OneNote.
+    /// For [`RuleLineKind::Margin`] OneNote keeps the spacing of the page's
+    /// earlier vertical lines (for example `1.5748` after a 2 cm grid). It
+    /// stays the same when the page margin changes and does not move the
+    /// margin line.
     pub fn spacing(&self) -> Option<f32> {
         self.spacing
     }
@@ -187,13 +191,11 @@ pub enum RuleLineKind {
     Unknown(u32),
 }
 
-impl From<u32> for RuleLineKind {
-    fn from(value: u32) -> Self {
-        match value {
-            1 => RuleLineKind::Lines,
-            3 => RuleLineKind::Margin,
-            other => RuleLineKind::Unknown(other),
-        }
+fn rule_line_kind(value: u32) -> RuleLineKind {
+    match value {
+        1 => RuleLineKind::Lines,
+        3 => RuleLineKind::Margin,
+        other => RuleLineKind::Unknown(other),
     }
 }
 
@@ -262,7 +264,7 @@ pub(crate) fn parse_page(
     let metadata = parse_metadata(page_space)?;
     let manifest = parse_manifest(page_space)?;
 
-    let data = parse_data(manifest, page_space)?;
+    let data = parse_data(manifest, page_space, ctx)?;
 
     let title = data
         .title
@@ -314,14 +316,18 @@ pub(crate) fn parse_page(
 
     let horizontal = data.rule_lines_horizontal.map(RuleLines::from_data);
     let vertical = data.rule_lines_vertical.map(RuleLines::from_data);
-    let background = (data.background_color.is_some()
-        || horizontal.is_some()
-        || vertical.is_some())
-    .then_some(PageBackground {
-        color: data.background_color,
-        horizontal,
-        vertical,
+    // OneNote stores an "automatic" color when the page color is reset
+    // through its API (the UI removes the property instead).
+    let color = data.background_color.and_then(|color| match color {
+        ColorRef::Manual { r, g, b } => Some(Color::opaque(r, g, b)),
+        ColorRef::Auto => None,
     });
+    let background =
+        (color.is_some() || horizontal.is_some() || vertical.is_some()).then_some(PageBackground {
+            color,
+            horizontal,
+            vertical,
+        });
 
     Ok(Page {
         link_target_id,
@@ -371,13 +377,14 @@ fn parse_title(
 fn parse_data(
     manifest: page_manifest_node::Data,
     space: &(impl ObjectSpace + ?Sized),
+    ctx: &mut ParserContext,
 ) -> Result<page_node::Data> {
     let page_id = manifest.page;
     let page_object = space
         .get_object(page_id)
         .ok_or_else(|| ErrorKind::MalformedOneNoteData("page object is missing".into()))?;
 
-    page_node::parse(page_object)
+    page_node::parse(page_object, ctx)
 }
 
 fn parse_manifest(space: &(impl ObjectSpace + ?Sized)) -> Result<page_manifest_node::Data> {
@@ -476,7 +483,7 @@ fn remove_hyperlink(title: &str) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::{RuleLineKind, remove_hyperlink, visible_text};
+    use super::{RuleLineKind, remove_hyperlink, rule_line_kind, visible_text};
     use crate::contents::RichText;
     use crate::onenote::rich_text::ParagraphStyling;
 
@@ -544,8 +551,8 @@ mod tests {
 
     #[test]
     fn rule_line_kind_keeps_unknown_values() {
-        assert_eq!(RuleLineKind::from(1), RuleLineKind::Lines);
-        assert_eq!(RuleLineKind::from(3), RuleLineKind::Margin);
-        assert_eq!(RuleLineKind::from(2), RuleLineKind::Unknown(2));
+        assert_eq!(rule_line_kind(1), RuleLineKind::Lines);
+        assert_eq!(rule_line_kind(3), RuleLineKind::Margin);
+        assert_eq!(rule_line_kind(2), RuleLineKind::Unknown(2));
     }
 }

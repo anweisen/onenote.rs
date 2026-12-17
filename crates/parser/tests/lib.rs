@@ -5,7 +5,6 @@ use onenote_parser::contents::{Content, OutlineElement, OutlineItem, TextHyperli
 use onenote_parser::fs::native_fs::NativeFs;
 use onenote_parser::fs::{FileSource, FileSystem};
 use onenote_parser::page::{RuleLineKind, RuleLines};
-use onenote_parser::property::common::ColorRef;
 use onenote_parser::section::SectionEntry;
 use std::io;
 use std::sync::Arc;
@@ -363,9 +362,18 @@ fn test_parse_section_page_backgrounds() {
     assert_debug_snapshot!(parser.parse_section(path).unwrap());
 }
 
+#[test]
+fn test_parse_section_page_background_resets() {
+    let path = tp("tests/samples/page-background-resets.one");
+
+    let parser = Parser::new();
+    assert_debug_snapshot!(parser.parse_section(path).unwrap());
+}
+
 /// One direction of rule lines as OneNote's `GetPageContent` XML reports it:
 /// the kind, the spacing in points rounded to 0.001 (none for the margin
-/// line, whose stored spacing has no visible effect) and the colour.
+/// line: OneNote reports no spacing for it, and the stored value is the
+/// spacing of the page's earlier vertical lines) and the colour.
 type Lines = Option<(RuleLineKind, Option<f32>, String)>;
 
 fn lines_of(lines: Option<&RuleLines>) -> Lines {
@@ -424,12 +432,10 @@ fn test_page_backgrounds_match_onenote() {
 
     for (page, want) in pages.iter().zip(expected) {
         let background = page.background();
-        let color = background
-            .and_then(|bg| bg.color())
-            .map(|color| match color {
-                ColorRef::Manual { r, g, b } => format!("#{r:02X}{g:02X}{b:02X}"),
-                ColorRef::Auto => "automatic".to_owned(),
-            });
+        let color = background.and_then(|bg| bg.color()).map(|color| {
+            assert_eq!(color.alpha(), 0xff);
+            format!("#{:02X}{:02X}{:02X}", color.r(), color.g(), color.b())
+        });
         let actual = (
             page.title_text().unwrap_or_default(),
             color,
@@ -438,4 +444,61 @@ fn test_page_backgrounds_match_onenote() {
         );
         assert_eq!(actual, want, "page {}", want.0);
     }
+}
+
+/// Pages whose page colour or rule lines were set and then turned off again.
+/// The expected values are OneNote's `PageSettings` for each page after the
+/// reset. Resetting the page colour through the COM API stores an
+/// "automatic" colour instead of removing the property.
+#[test]
+fn test_page_background_resets() {
+    let section = Parser::new()
+        .parse_section(tp("tests/samples/page-background-resets.one"))
+        .unwrap();
+    let pages: Vec<_> = section
+        .page_series()
+        .iter()
+        .flat_map(|series| series.pages())
+        .collect();
+    assert_eq!(pages.len(), 6);
+
+    let ruled = || Some((RuleLineKind::Lines, Some(23.76), "#CAEBFD".to_owned()));
+    let margin = || Some((RuleLineKind::Margin, None, "#FF5050".to_owned()));
+    // (title, has a background, horizontal, vertical)
+    #[rustfmt::skip]
+    let expected = [
+        ("01 page colour yellow, then automatic", false, None, None),
+        ("02 page colour blue and rule lines, then both off", false, None, None),
+        ("03 grid 1 cm, then off", false, None, None),
+        ("04 rule lines with margin line, then margin line off", true, ruled(), None),
+        ("05 grid 12 pt, then rule lines with margin line", true, ruled(), margin()),
+        ("06 grid 2 cm, then rule lines with margin line", true, ruled(), margin()),
+    ];
+
+    for (page, want) in pages.iter().zip(expected) {
+        let background = page.background();
+        let actual = (
+            page.title_text().unwrap_or_default(),
+            background.is_some(),
+            lines_of(background.and_then(|bg| bg.horizontal())),
+            lines_of(background.and_then(|bg| bg.vertical())),
+        );
+        assert_eq!(actual, want, "page {}", want.0);
+        assert!(
+            background.and_then(|bg| bg.color()).is_none(),
+            "page {}",
+            want.0
+        );
+    }
+
+    // The margin line keeps the spacing of the page's earlier grid.
+    let margin_spacing = |page: usize| {
+        pages[page]
+            .background()
+            .and_then(|bg| bg.vertical())
+            .and_then(|lines| lines.spacing())
+            .map(|spacing| (spacing * 10000.0).round() / 10000.0)
+    };
+    assert_eq!(margin_spacing(4), Some(0.3333));
+    assert_eq!(margin_spacing(5), Some(1.5748));
 }

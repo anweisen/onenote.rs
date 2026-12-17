@@ -4,9 +4,13 @@ use crate::onestore::Object;
 
 /// A RGBA color value.
 ///
-/// See [\[MS-ONE\] 2.2.7]
+/// Most colors are stored as [\[MS-ONE\] 2.2.7], which stores the alpha
+/// value as transparency. The undocumented rule line colors of a page store
+/// `0xAARRGGBB` instead, and the page color is a [\[MS-ONE\] 2.2.8] COLORREF
+/// without alpha, so it is always opaque.
 ///
 /// [\[MS-ONE\] 2.2.7]: https://docs.microsoft.com/en-us/openspecs/office_file_formats/ms-one/6e4a87f9-18f0-4ad6-bc7d-0f326d61e136
+/// [\[MS-ONE\] 2.2.8]: https://docs.microsoft.com/en-us/openspecs/office_file_formats/ms-one/3796cb27-7ec3-4dc9-b43e-7c31cc5b765d
 #[derive(Debug, Copy, Clone, PartialEq)]
 pub struct Color {
     alpha: u8,
@@ -38,6 +42,15 @@ impl Color {
 }
 
 impl Color {
+    pub(crate) fn opaque(r: u8, g: u8, b: u8) -> Color {
+        Color {
+            alpha: 0xff,
+            r,
+            g,
+            b,
+        }
+    }
+
     pub(crate) fn parse(prop_type: PropertyType, object: &Object) -> Result<Option<Color>> {
         let value = match object.props.get(prop_type) {
             Some(value) => value

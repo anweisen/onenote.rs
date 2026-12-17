@@ -6431,7 +6431,8 @@ Section {
                     background: Some(
                         PageBackground {
                             color: Some(
-                                Manual {
+                                Color {
+                                    alpha: 255,
                                     r: 255,
                                     g: 242,
                                     b: 204,
@@ -6908,7 +6909,8 @@ Section {
                     background: Some(
                         PageBackground {
                             color: Some(
-                                Manual {
+                                Color {
+                                    alpha: 255,
                                     r: 222,
                                     g: 235,
                                     b: 247,
